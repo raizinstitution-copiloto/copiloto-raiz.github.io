@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — Copiloto by Raiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8620A;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --border: #232323;
+    --white: #F5F5F0;
+    --grey: #888;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px; border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--white); }
+  .nav-logo span { color: var(--orange); }
+  .content { max-width: 720px; margin: 0 auto; padding: 80px 24px; }
+  .tag { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: var(--orange); text-transform: uppercase; margin-bottom: 16px; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 1px; margin-bottom: 8px; }
+  .date { font-size: 14px; color: var(--grey); margin-bottom: 64px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  h2 { font-size: 20px; font-weight: 700; margin: 48px 0 16px; color: var(--white); }
+  p { font-size: 16px; color: #aaa; line-height: 1.8; margin-bottom: 16px; }
+  ul { padding-left: 24px; margin-bottom: 16px; }
+  li { font-size: 16px; color: #aaa; line-height: 1.8; margin-bottom: 8px; }
+  strong { color: var(--white); }
+  a { color: var(--orange); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .highlight-box {
+    background: rgba(232,98,10,0.08); border: 1px solid rgba(232,98,10,0.2);
+    border-radius: 8px; padding: 24px; margin: 32px 0;
+  }
+  .highlight-box p { color: var(--white); margin: 0; }
+  footer { text-align: center; padding: 48px 24px; border-top: 1px solid var(--border); color: var(--grey); font-size: 14px; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">RAIZ <span>COPILOTO</span></a>
+</nav>
+<div class="content">
+  <div class="tag">Legal</div>
+  <h1>POLÍTICA DE<br>PRIVACIDADE</h1>
+  <p class="date">Última actualização: 29 de Abril de 2026</p>
+
+  <div class="highlight-box">
+    <p>📋 Resumo: O Copiloto lê <strong>apenas</strong> os dados de oferta de viagem da Bolt. Nunca recolhe dados de passageiros. Nunca aceita viagens por ti. Os teus dados ficam no teu telemóvel.</p>
+  </div>
+
+  <h2>1. Quem somos</h2>
+  <p>O <strong>Copiloto by Raiz</strong> é uma aplicação Android desenvolvida pela Raiz para motoristas TVDE em Portugal.</p>
+  <p>Contacto para questões de privacidade: <a href="mailto:privacidade@copiloto.pt">privacidade@copiloto.pt</a></p>
+
+  <h2>2. O que o Serviço de Acessibilidade faz</h2>
+  <p>O Copiloto usa o Serviço de Acessibilidade do Android <strong>exclusivamente</strong> para ler o ecrã da aplicação Bolt Driver quando aparece uma oferta de viagem.</p>
+  <p>O que lemos da Bolt:</p>
+  <ul>
+    <li>Valor da viagem (já mostrado pela Bolt ao motorista)</li>
+    <li>Categoria da viagem (Economy, XS, XL, etc.)</li>
+    <li>Tempo e distância até ao cliente</li>
+    <li>Endereço de pickup e destino</li>
+    <li>Nome próprio do cliente (primeiro nome apenas)</li>
+  </ul>
+  <p>O que <strong>nunca</strong> lemos:</p>
+  <ul>
+    <li>Dados de outras aplicações</li>
+    <li>Mensagens, notificações ou emails</li>
+    <li>Palavras-passe ou dados bancários</li>
+    <li>Número de telefone ou dados completos do passageiro</li>
+    <li>Histórico de navegação</li>
+  </ul>
+  <p>O Copiloto <strong>nunca aceita nem recusa viagens automaticamente</strong>. Toda a decisão é do motorista.</p>
+
+  <h2>3. Dados que recolhemos</h2>
+  <ul>
+    <li><strong>Dados de viagens:</strong> valor, categoria, distância, zona, veredicto e €/hora calculado. Guardados localmente no teu dispositivo em SQLite.</li>
+    <li><strong>Localização GPS:</strong> usada para calcular a tua zona e o retorno esperado após cada viagem. Nunca transmitida em tempo real para servidores externos.</li>
+    <li><strong>Conta de utilizador:</strong> nome e email para autenticação via Supabase. Protegidos com encriptação TLS.</li>
+    <li><strong>Dados agregados anónimos:</strong> padrões de viagens por zona (sem identificação individual) para melhorar as estimativas de retorno.</li>
+  </ul>
+
+  <h2>4. Como usamos os dados</h2>
+  <ul>
+    <li>Calcular o lucro líquido de cada viagem</li>
+    <li>Melhorar as estimativas de retorno por zona ao longo do tempo</li>
+    <li>Mostrar o teu histórico e estatísticas pessoais</li>
+    <li>Autenticar a tua conta</li>
+  </ul>
+
+  <h2>5. Partilha de dados</h2>
+  <p>Não vendemos dados pessoais a terceiros.</p>
+  <p>Dados agregados e completamente anónimos (padrões de mobilidade por zona, sem identificar motoristas) podem ser partilhados com municípios ou entidades de planeamento urbano.</p>
+  <p>Usamos os seguintes serviços de terceiros:</p>
+  <ul>
+    <li><strong>Supabase</strong> — autenticação e base de dados (RGPD compliant, servidores UE)</li>
+    <li><strong>HERE Maps</strong> — geocoding de endereços e cálculo de rotas</li>
+    <li><strong>OpenStreetMap/OSRM</strong> — routing de backup</li>
+  </ul>
+
+  <h2>6. Segurança</h2>
+  <p>Os dados de viagens são guardados localmente no teu dispositivo. A comunicação com servidores usa HTTPS/TLS. As credenciais de conta são geridas pela Supabase com encriptação.</p>
+
+  <h2>7. Os teus direitos (RGPD)</h2>
+  <ul>
+    <li><strong>Acesso:</strong> podes solicitar todos os dados que temos sobre ti</li>
+    <li><strong>Rectificação:</strong> podes corrigir dados incorrectos</li>
+    <li><strong>Eliminação:</strong> podes pedir a eliminação completa da tua conta e dados</li>
+    <li><strong>Portabilidade:</strong> podes exportar os teus dados em formato legível</li>
+  </ul>
+  <p>Para exercer estes direitos: <a href="mailto:privacidade@copiloto.pt">privacidade@copiloto.pt</a>. Respondemos em 30 dias.</p>
+
+  <h2>8. Retenção de dados</h2>
+  <p>Os dados de conta são mantidos enquanto tiveres conta activa. Após eliminação da conta, os dados são apagados em 30 dias. Os dados locais no dispositivo são eliminados quando desinstalares a app.</p>
+
+  <h2>9. Crianças</h2>
+  <p>Esta aplicação destina-se exclusivamente a motoristas TVDE licenciados, todos maiores de 18 anos. Não recolhemos dados de menores.</p>
+
+  <h2>10. Alterações</h2>
+  <p>Qualquer alteração significativa será comunicada na aplicação com 15 dias de antecedência. A data de actualização no topo desta página é sempre actualizada.</p>
+
+  <h2>11. Contacto</h2>
+  <p>Para qualquer questão sobre privacidade ou protecção de dados:<br>
+  <a href="mailto:privacidade@copiloto.pt">privacidade@copiloto.pt</a></p>
+</div>
+<footer>© 2026 Raiz · <a href="index.html">Copiloto</a></footer>
+</body>
+</html>

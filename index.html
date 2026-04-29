@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copiloto by Raiz — O assistente TVDE para motoristas Bolt</title>
+<meta name="description" content="Copiloto by Raiz calcula o lucro real de cada viagem Bolt antes de aceitares. Para motoristas TVDE em Portugal.">
+<meta property="og:title" content="Copiloto by Raiz">
+<meta property="og:description" content="Sabe exactamente quanto ganhas antes de aceitar cada viagem Bolt.">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #E8620A;
+    --orange-light: #FF7A20;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #161616;
+    --border: #232323;
+    --white: #F5F5F0;
+    --grey: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo img { height: 36px; width: 36px; border-radius: 8px; object-fit: cover; }
+  .nav-logo span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px; color: var(--white);
+  }
+  .nav-logo span em { color: var(--orange); font-style: normal; }
+  .nav-cta {
+    background: var(--orange); color: #fff;
+    padding: 10px 24px; border-radius: 6px;
+    text-decoration: none; font-weight: 700; font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(232,98,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,98,10,0.12); border: 1px solid rgba(232,98,10,0.3);
+    color: var(--orange); padding: 6px 16px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--orange); }
+
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 4vw, 36px);
+    color: var(--grey); letter-spacing: 3px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero p {
+    max-width: 520px; font-size: 17px; line-height: 1.7;
+    color: #aaa; margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    padding: 16px 36px; border-radius: 8px;
+    text-decoration: none; font-weight: 700; font-size: 16px;
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,98,10,0.35); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 16px 36px; border-radius: 8px; border: 1px solid var(--border);
+    text-decoration: none; font-weight: 500; font-size: 16px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* ── MOCKUP ── */
+  .mockup-section {
+    padding: 40px 24px 100px;
+    display: flex; justify-content: center;
+  }
+  .phone-wrap {
+    position: relative; width: 280px;
+    animation: float 4s ease-in-out infinite;
+  }
+  .phone {
+    background: var(--dark); border: 2px solid var(--border);
+    border-radius: 36px; padding: 16px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+  .phone-screen {
+    background: #0D0D0D; border-radius: 24px; padding: 20px;
+    font-size: 13px;
+  }
+  .verdict-card {
+    background: rgba(183,28,28,0.85); border: 1.5px solid #EF5350;
+    border-radius: 14px; padding: 16px;
+  }
+  .verdict-card.good { background: rgba(27,94,32,0.85); border-color: #4CAF50; }
+  .verdict-card.warn { background: rgba(230,81,0,0.85); border-color: #FFA726; }
+  .verdict-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .verdict-label { font-weight: 700; font-size: 15px; }
+  .verdict-cat { font-size: 11px; color: rgba(255,255,255,0.6); margin-left: auto; }
+  .verdict-value { font-size: 30px; font-weight: 800; }
+  .verdict-hour { font-size: 14px; color: rgba(255,255,255,0.75); }
+  .verdict-line { font-size: 10px; color: rgba(255,255,255,0.5); margin: 6px 0; }
+  .verdict-route { font-size: 11px; color: rgba(255,255,255,0.7); margin: 3px 0; }
+  .verdict-timer-bar {
+    height: 3px; background: rgba(255,255,255,0.15);
+    border-radius: 2px; margin: 12px 0 6px; position: relative;
+  }
+  .verdict-timer-bar::after {
+    content: ''; position: absolute; left: 0; top: 0; height: 100%;
+    width: 70%; background: rgba(255,255,255,0.6); border-radius: 2px;
+  }
+  .verdict-timer-text { text-align: center; font-size: 11px; color: rgba(255,255,255,0.5); }
+  .verdict-btn {
+    background: rgba(255,255,255,0.12); border-radius: 8px;
+    padding: 10px; text-align: center; font-size: 12px; margin-top: 10px;
+    color: rgba(255,255,255,0.8);
+  }
+  .phone-glow {
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,98,10,0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--black); padding: 48px 32px; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px; color: var(--orange); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 14px; color: var(--grey); letter-spacing: 0.5px; }
+
+  /* ── HOW ── */
+  .how { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    color: var(--orange); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px); line-height: 1;
+    letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 17px; color: #888; max-width: 480px; line-height: 1.6; margin-bottom: 64px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; }
+  .step {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 36px 28px; position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step:hover { border-color: var(--orange); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px; color: rgba(232,98,10,0.08);
+    position: absolute; top: -10px; right: 16px; line-height: 1;
+    pointer-events: none;
+  }
+  .step-icon { font-size: 28px; margin-bottom: 20px; }
+  .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .step p { font-size: 14px; color: #777; line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  .features { padding: 100px 24px; background: var(--dark); }
+  .features-inner { max-width: 1100px; margin: 0 auto; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px; margin-top: 64px;
+  }
+  .feature {
+    background: var(--black); border: 1px solid var(--border);
+    padding: 32px; border-radius: 4px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feature:hover { border-color: rgba(232,98,10,0.4); transform: translateY(-3px); }
+  .feature-icon { font-size: 32px; margin-bottom: 16px; }
+  .feature h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .feature p { font-size: 14px; color: #777; line-height: 1.65; }
+  .feature-tag {
+    display: inline-block; margin-top: 16px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    color: var(--orange); text-transform: uppercase;
+  }
+
+  /* ── VS ── */
+  .vs-section { padding: 100px 24px; max-width: 900px; margin: 0 auto; }
+  .vs-table { width: 100%; border-collapse: collapse; margin-top: 48px; }
+  .vs-table th {
+    padding: 16px 20px; text-align: left; font-size: 13px;
+    font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    border-bottom: 2px solid var(--border); color: var(--grey);
+  }
+  .vs-table th.highlight { color: var(--orange); }
+  .vs-table td {
+    padding: 16px 20px; font-size: 14px;
+    border-bottom: 1px solid var(--border); color: #aaa;
+  }
+  .vs-table td:first-child { color: var(--white); font-weight: 500; }
+  .vs-table td.yes { color: #4CAF50; font-weight: 700; }
+  .vs-table td.no { color: #555; }
+  .vs-table td.highlight-cell { color: var(--orange-light); font-weight: 700; }
+  .vs-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 24px; text-align: center;
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,98,10,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 80px); line-height: 1;
+    letter-spacing: 2px; margin-bottom: 20px;
+  }
+  .cta-section h2 span { color: var(--orange); }
+  .cta-section p { font-size: 17px; color: #888; margin-bottom: 48px; max-width: 460px; margin-left: auto; margin-right: auto; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); border-top: 1px solid var(--border);
+    padding: 48px 40px; display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; letter-spacing: 2px; color: var(--grey);
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-links { display: flex; gap: 32px; }
+  .footer-links a {
+    color: var(--grey); text-decoration: none; font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-copy { font-size: 13px; color: #444; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .stats { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .vs-table { font-size: 12px; }
+    .vs-table th, .vs-table td { padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Raiz Copiloto">
+    <span>RAIZ <em>COPILOTO</em></span>
+  </a>
+  <a href="#download" class="nav-cta">Descarregar App</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Disponível para Android · Bolt Driver</div>
+  <h1>SABE O QUE<br><span>REALMENTE</span><br>GANHAS</h1>
+  <p class="hero-sub">ANTES DE ACEITARES</p>
+  <p>O Copiloto calcula o lucro líquido real de cada viagem Bolt — depois de combustível, desgaste, IRS e Segurança Social — em menos de 2 segundos.</p>
+  <div class="hero-btns">
+    <a href="#download" class="btn-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.33.18.7.24 1.06.18L15.62 12 4.24.06C3.88 0 3.51.06 3.18.24 2.48.63 2 1.36 2 2.24v19.52c0 .88.48 1.61 1.18 2z"/><path d="M19.34 9.29l-2.89-1.66-3.26 3.37 3.26 3.37 2.93-1.68c.84-.48.84-1.92-.04-2.4z"/></svg>
+      Google Play
+    </a>
+    <a href="#como-funciona" class="btn-secondary">Como funciona →</a>
+  </div>
+</section>
+
+<!-- PHONE MOCKUP -->
+<section class="mockup-section">
+  <div class="phone-wrap">
+    <div class="phone-glow"></div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="verdict-card good" style="margin-bottom:12px">
+          <div class="verdict-row">
+            <span style="font-size:18px">✅</span>
+            <span class="verdict-label" style="color:#81C784">Boa viagem</span>
+            <span class="verdict-cat">Economy</span>
+          </div>
+          <div class="verdict-value">4,86€ <span class="verdict-hour">(12,40€/h)</span></div>
+          <div class="verdict-line">Bruto: 0,74€/km • 18,85€/h</div>
+          <div class="verdict-route">📍 2min • 0.8km → Tv Memoria 10, Lisboa</div>
+          <div class="verdict-route">🏁 13min • 6.5km → Aeroporto LIS</div>
+          <div class="verdict-timer-bar"></div>
+          <div class="verdict-timer-text">19s</div>
+          <div class="verdict-btn">✕ Fechar</div>
+        </div>
+        <div class="verdict-card warn">
+          <div class="verdict-row">
+            <span style="font-size:18px">⚠️</span>
+            <span class="verdict-label" style="color:#FFCC80">Borderline</span>
+            <span class="verdict-cat">XS</span>
+          </div>
+          <div class="verdict-value">1,99€ <span class="verdict-hour">(7,45€/h)</span></div>
+          <div class="verdict-route">📍 3min • 0.6km → R Alegria, Lisboa</div>
+          <div class="verdict-route">🏁 9min • 4.7km → Chiado</div>
+          <div class="verdict-btn">✕ Fechar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">38K</div>
+    <div class="stat-label">Motoristas TVDE em Portugal</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2s</div>
+    <div class="stat-label">Para calcular o lucro real</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">€5K</div>
+    <div class="stat-label">Extra por ano com melhores decisões</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como-funciona">
+  <div class="section-tag">Como funciona</div>
+  <h2 class="section-title">SIMPLES.<br>RÁPIDO.<br>PRECISO.</h2>
+  <p class="section-sub">Activa uma vez. Funciona automaticamente em cada viagem.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">⚙️</div>
+      <h3>Activa o serviço</h3>
+      <p>Uma vez só. Activa o Serviço de Acessibilidade nas definições do Android.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">🚗</div>
+      <h3>Abre a Bolt</h3>
+      <p>Trabalha normalmente na Bolt Driver como sempre fizeste.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">⚡</div>
+      <h3>Viagem aparece</h3>
+      <p>O Copiloto lê o ecrã automaticamente e calcula em menos de 2 segundos.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-icon">✅</div>
+      <h3>Tu decides</h3>
+      <p>Vês o veredicto — Boa, Borderline ou Não compensa — e decides tu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <div class="section-tag">Funcionalidades</div>
+    <h2 class="section-title">TUDO O QUE<br>PRECISAS</h2>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">💶</div>
+        <h3>Lucro real no bolso</h3>
+        <p>Calcula exactamente quanto fica depois de combustível, desgaste, depreciação, IRS e Segurança Social. Não estimativas — valores reais.</p>
+        <span class="feature-tag">Core</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🇵🇹</div>
+        <h3>Impostos portugueses</h3>
+        <p>IRS regime simplificado e Segurança Social correctos para recibo verde TVDE. O único assistente feito especificamente para Portugal.</p>
+        <span class="feature-tag">Exclusivo</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <h3>€/hora real por viagem</h3>
+        <p>Não uma média — o €/hora daquela viagem específica, com aquele destino, naquele momento, incluindo retorno estimado.</p>
+        <span class="feature-tag">Preciso</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🎁</div>
+        <h3>Bónus e suplementos</h3>
+        <p>Detecta automaticamente bónus incluídos, suplementos extra, paragens intermédias e viagens "Fora do alcance".</p>
+        <span class="feature-tag">Inteligente</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📍</div>
+        <h3>Zonas de Lisboa</h3>
+        <p>Análise de retorno esperado por zona com base nos teus próprios padrões. Aprende com cada viagem.</p>
+        <span class="feature-tag">Adaptativo</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h3>Histórico completo</h3>
+        <p>Regista todas as viagens — aceites, recusadas, expiradas. Analisa os teus padrões e melhora ao longo do tempo.</p>
+        <span class="feature-tag">Dados</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VS -->
+<section class="vs-section">
+  <div class="section-tag">Comparação</div>
+  <h2 class="section-title">POR QUE O<br>COPILOTO?</h2>
+  <table class="vs-table">
+    <thead>
+      <tr>
+        <th>Funcionalidade</th>
+        <th class="highlight">Copiloto</th>
+        <th>GigU</th>
+        <th>Maxymo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Suporta Bolt Driver</td>
+        <td class="highlight-cell yes">✓</td>
+        <td class="yes">✓</td>
+        <td class="no">✗</td>
+      </tr>
+      <tr>
+        <td>IRS + SS Portugal</td>
+        <td class="highlight-cell yes">✓</td>
+        <td class="no">✗</td>
+        <td class="no">✗</td>
+      </tr>
+      <tr>
+        <td>€/hora por viagem</td>
+        <td class="highlight-cell yes">✓</td>
+        <td>Parcial</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>Funciona no Android 15</td>
+        <td class="highlight-cell yes">✓</td>
+        <td class="no">✗</td>
+        <td class="yes">✓</td>
+      </tr>
+      <tr>
+        <td>Feito para Portugal</td>
+        <td class="highlight-cell yes">✓</td>
+        <td class="no">✗</td>
+        <td class="no">✗</td>
+      </tr>
+      <tr>
+        <td>Preço</td>
+        <td class="highlight-cell">Gratuito</td>
+        <td>$7/mês</td>
+        <td>$10/mês</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="download">
+  <h2>COMEÇA HOJE.<br><span>É GRATUITO.</span></h2>
+  <p>Junta-te aos primeiros motoristas TVDE a saber exactamente o que ganham antes de aceitar cada viagem.</p>
+  <div class="hero-btns" style="justify-content:center">
+    <a href="https://play.google.com/store/apps/details?id=pt.copiloto.app" class="btn-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.33.18.7.24 1.06.18L15.62 12 4.24.06C3.88 0 3.51.06 3.18.24 2.48.63 2 1.36 2 2.24v19.52c0 .88.48 1.61 1.18 2z"/><path d="M19.34 9.29l-2.89-1.66-3.26 3.37 3.26 3.37 2.93-1.68c.84-.48.84-1.92-.04-2.4z"/></svg>
+      Descarregar no Google Play
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RAIZ <span>COPILOTO</span></div>
+  <div class="footer-links">
+    <a href="privacy.html">Política de Privacidade</a>
+    <a href="mailto:privacidade@copiloto.pt">Contacto</a>
+  </div>
+  <div class="footer-copy">© 2026 Raiz. Todos os direitos reservados.</div>
+</footer>
+
+</body>
+</html>
